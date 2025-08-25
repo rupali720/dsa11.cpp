@@ -1,0 +1,36 @@
+#include <bits/stdc++.h>
+using namespace std;
+
+class Solution {
+public:
+    vector<string> res;
+
+    void backtrack(string &s, int idx) {
+        if (idx == s.size()) {
+            res.push_back(s);
+            return;
+        }
+        for (int i = idx; i < s.size(); i++) {
+            if (i != idx && s[i] == s[idx]) continue; 
+            swap(s[i], s[idx]);
+            backtrack(s, idx + 1);
+            swap(s[i], s[idx]); 
+        }
+    }
+
+    vector<string> permuteUnique(string s) {
+        sort(s.begin(), s.end()); 
+        backtrack(s, 0);
+        return res;
+    }
+};
+
+int main() {
+    Solution sol;
+    string s = "abc";
+    vector<string> permutations = sol.permuteUnique(s);
+
+    for (auto &p : permutations)
+        cout << p << " ";
+   
+}
